@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mermaid流程图条件箭头语法测试</title>
+    <!-- 直接引入Mermaid库 -->
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({
+            startOnLoad: true,
+            securityLevel: 'loose',
+            flowchart: {
+                useMaxWidth: false,
+                htmlLabels: true,
+                curve: 'linear'
+            }
+        });
+    </script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .test-title {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .test-code {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+        .mermaid {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Mermaid流程图条件箭头语法测试</h1>
+    <p>本测试页面直接使用Mermaid库验证条件箭头语法是否能正确渲染。</p>
+    
+    <!-- 测试1: 基本条件箭头 -->
+    <div class="test-section">
+        <div class="test-title">测试1: 基本条件箭头</div>
+        <div class="test-code">graph TD
+    A[开始] -->|是| B[处理]
+    A -->|否| C[结束]</div>
+        <div class="mermaid">graph TD
+    A[开始] -->|是| B[处理]
+    A -->|否| C[结束]</div>
+    </div>
+    
+    <!-- 测试2: 多个条件箭头 -->
+    <div class="test-section">
+        <div class="test-title">测试2: 多个条件箭头</div>
+        <div class="test-code">graph TD
+    A[开始] -->|条件1| B[处理1]
+    A -->|条件2| C[处理2]
+    B -->|成功| D[结果1]
+    B -->|失败| E[结果2]
+    C -->|完成| F[结果3]
+    D --> G[结束]
+    E --> G
+    F --> G</div>
+        <div class="mermaid">graph TD
+    A[开始] -->|条件1| B[处理1]
+    A -->|条件2| C[处理2]
+    B -->|成功| D[结果1]
+    B -->|失败| E[结果2]
+    C -->|完成| F[结果3]
+    D --> G[结束]
+    E --> G
+    F --> G</div>
+    </div>
+    
+    <!-- 测试3: 中文条件文本 -->
+    <div class="test-section">
+        <div class="test-title">测试3: 中文条件文本</div>
+        <div class="test-code">graph TD
+    A[开始] -->|测试条件| B[处理]
+    A -->|另一个条件| C[结束]</div>
+        <div class="mermaid">graph TD
+    A[开始] -->|测试条件| B[处理]
+    A -->|另一个条件| C[结束]</div>
+    </div>
+    
+    <!-- 测试4: 带空格的条件箭头 -->
+    <div class="test-section">
+        <div class="test-title">测试4: 带空格的条件箭头</div>
+        <div class="test-code">graph TD
+    A[开始] --> |是| B[处理]
+    A --> |否| C[结束]</div>
+        <div class="mermaid">graph TD
+    A[开始] --> |是| B[处理]
+    A --> |否| C[结束]</div>
+    </div>
+    
+    <!-- 测试5: 混合条件和普通箭头 -->
+    <div class="test-section">
+        <div class="test-title">测试5: 混合条件和普通箭头</div>
+        <div class="test-code">graph TD
+    A[开始] -->|登录| B[验证]
+    B -->|成功| C[欢迎页]
+    B -->|失败| D[错误页]
+    C --> E[功能1]
+    C --> F[功能2]
+    D --> G[重试]</div>
+        <div class="mermaid">graph TD
+    A[开始] -->|登录| B[验证]
+    B -->|成功| C[欢迎页]
+    B -->|失败| D[错误页]
+    C --> E[功能1]
+    C --> F[功能2]
+    D --> G[重试]</div>
+    </div>
+</body>
+</html>

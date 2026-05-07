@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mermaid条件箭头测试</title>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.12.1/+esm';
+        
+        mermaid.initialize({
+            startOnLoad: true,
+            securityLevel: 'loose',
+            flowchart: {
+                useMaxWidth: false,
+                htmlLabels: true
+            }
+        });
+    </script>
+</head>
+<body>
+    <h1>Mermaid条件箭头测试</h1>
+    
+    <h2>测试1: 基本条件箭头</h2>
+    <div class="mermaid">
+        graph TD
+        A[开始] -->|是| B[处理1]
+        A -->|否| C[处理2]
+        B --> D[结束]
+        C --> D
+    </div>
+    
+    <h2>测试2: 多个条件</h2>
+    <div class="mermaid">
+        graph TD
+        A[开始] --> B{条件1}
+        B -->|满足| C{条件2}
+        B -->|不满足| D[结果1]
+        C -->|满足| E[结果2]
+        C -->|不满足| F[结果3]
+        D --> G[结束]
+        E --> G
+        F --> G
+    </div>
+    
+    <h2>测试3: 中文条件</h2>
+    <div class="mermaid">
+        graph TD
+        A[开始] --> B{是否通过}
+        B -->|通过| C[继续]
+        B -->|不通过| D[重试]
+        C --> E[结束]
+        D --> B
+    </div>
+</body>
+</html>
