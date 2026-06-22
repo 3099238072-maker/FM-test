@@ -1,0 +1,45 @@
+{
+  "name": "feynman-platform-backend",
+  "version": "1.0.0",
+  "description": "费曼学习平台后端API",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "feynman",
+    "learning",
+    "platform",
+    "api",
+    "backend"
+  ],
+  "author": "Feynman Platform Team",
+  "license": "MIT",
+  "dependencies": {
+    "@langchain/baidu-qianfan": "^1.0.1",
+    "@langchain/community": "^1.0.7",
+    "@langchain/core": "^1.1.0",
+    "axios": "^1.13.2",
+    "baidu-aip-sdk": "^4.16.16",
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.4.1",
+    "form-data": "^4.0.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "langchain": "^1.1.1",
+    "mongoose": "^8.18.2",
+    "multer": "^2.0.2",
+    "uuid": "^10.0.0"
+  },
+  "resolutions": {
+    "**/uuid": "^10.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}

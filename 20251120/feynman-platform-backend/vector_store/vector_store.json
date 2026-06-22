@@ -1,0 +1,1325 @@
+{
+  "documents": [
+    {
+      "pageContent": "React Hooks 是 React 16.8 版本引入的一项革命性特性，彻底改变了 React 组件的开发方式。它们允许在函数组件中使用状态、生命周期方法等 React 特性，而无需编写类组件。\n\n## 核心 Hooks 详解\n\n### useState\nuseState Hook 用于在函数组件中添加和管理状态。它返回一个包含当前状态值和更新函数的数组。\n\n基本用法：\n```javascript\nconst [count, setCount] = useState(0);\n```\n\n更新状态的方式有两种：\n1. 直接传递新值：`setCount(count + 1)`\n2. 传递更新函数：`setCount(prevCount => prevCount + 1)`（推荐在需要基于前一个状态更新时使用）\n\nuseState 可以管理任何类型的状态，包括基本类型、对象和数组。\n\n### useEffect\nuseEffect Hook 用于执行副作用操作，如数据获取、订阅或手动修改 DOM。",
+      "metadata": {
+        "knowledgePointId": "69312ee167140fa9c5c2cc6b",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 20
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "基本用法：\n```javascript\nuseEffect(() => {\n  // 副作用逻辑\n  return () => {\n    // 清理函数（可选）\n  };\n}, [dependencies]); // 依赖数组\n```\n\n依赖数组控制副作用执行的时机：\n- 空数组 `[]`：仅在组件挂载时执行一次\n- 包含特定依赖：当依赖项发生变化时执行\n- 不提供依赖数组：在每次组件渲染后执行\n\n清理函数用于取消订阅或清除副作用，防止内存泄漏。\n\n### useContext\nuseContext Hook 用于在函数组件中订阅 React Context，无需使用 Context.Consumer。",
+      "metadata": {
+        "knowledgePointId": "69312ee167140fa9c5c2cc6b",
+        "loc": {
+          "lines": {
+            "from": 22,
+            "to": 40
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "使用流程：\n1. 创建 Context：`const MyContext = createContext(defaultValue)`\n2. 使用 Context Provider 包裹组件树：`<MyContext.Provider value={value}>`\n3. 在组件中使用 useContext：`const value = useContext(MyContext)`\n\nuseContext 接收一个 Context 对象并返回该 Context 的当前值。\n\n### useReducer\nuseReducer Hook 是 useState 的替代方案，适用于管理复杂的状态逻辑。\n\n基本用法：\n```javascript\nconst [state, dispatch] = useReducer(reducer, initialState, init);\n```",
+      "metadata": {
+        "knowledgePointId": "69312ee167140fa9c5c2cc6b",
+        "loc": {
+          "lines": {
+            "from": 42,
+            "to": 55
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "reducer 函数接收当前状态和一个 action，并返回新状态：\n```javascript\nfunction reducer(state, action) {\n  switch (action.type) {\n    case 'increment':\n      return { count: state.count + 1 };\n    case 'decrement':\n      return { count: state.count - 1 };\n    default:\n      return state;\n  }\n}\n```\n\nuseReducer 特别适合管理具有多个子值的状态，或者当状态更新逻辑复杂时使用。\n\n## 高级 Hooks\n\n### useCallback\nuseCallback Hook 用于记忆函数，避免在每次渲染时重新创建函数引用，优化子组件的性能。",
+      "metadata": {
+        "knowledgePointId": "69312ee167140fa9c5c2cc6b",
+        "loc": {
+          "lines": {
+            "from": 57,
+            "to": 76
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "基本用法：\n```javascript\nconst memoizedCallback = useCallback(\n  () => {\n    doSomething(a, b);\n  },\n  [a, b], // 依赖数组\n);\n```\n\nuseCallback 接收一个内联回调函数和一个依赖数组，返回该回调函数的记忆版本。\n\n### useMemo\nuseMemo Hook 用于记忆计算结果，避免在每次渲染时重复昂贵的计算。\n\n基本用法：\n```javascript\nconst memoizedValue = useMemo(() => computeExpensiveValue(a, b), [a, b]);\n```\n\nuseMemo 接收一个创建值的函数和一个依赖数组，仅在依赖项发生变化时重新计算记忆值。\n\n### useRef\nuseRef Hook 用于创建一个可变的 ref 对象，其 .current 属性可以保存任何值。",
+      "metadata": {
+        "knowledgePointId": "69312ee167140fa9c5c2cc6b",
+        "loc": {
+          "lines": {
+            "from": 78,
+            "to": 101
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "主要用途：\n1. 访问 DOM 节点：`const inputRef = useRef(null);`\n2. 保存可变值（不会触发重渲染）：`const countRef = useRef(0);`\n\nuseRef 返回的 ref 对象在组件的整个生命周期内保持不变。\n\n### useImperativeHandle\nuseImperativeHandle Hook 用于自定义暴露给父组件的 ref 接口。\n\n基本用法：\n```javascript\nuseImperativeHandle(ref, () => ({\n  focus: () => {\n    inputRef.current.focus();\n  },\n  scrollIntoView: () => {\n    inputRef.current.scrollIntoView();\n  },\n}));\n```\n\n### useLayoutEffect\nuseLayoutEffect Hook 的 API 与 useEffect 相同，但它会在所有 DOM 变更后同步调用副作用。",
+      "metadata": {
+        "knowledgePointId": "69312ee167140fa9c5c2cc6b",
+        "loc": {
+          "lines": {
+            "from": 103,
+            "to": 125
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "主要用于需要在 DOM 更新后立即执行的操作，如测量 DOM 节点的尺寸或位置。\n\n### useDebugValue\nuseDebugValue Hook 用于在 React DevTools 中显示自定义 Hook 的标签和值，便于调试。\n\n基本用法：\n```javascript\nuseDebugValue(value);\n// 或使用格式化函数\nuseDebugValue(date, date => date.toDateString());\n```\n\n## 自定义 Hook\n\n自定义 Hook 是一种重用状态逻辑的机制，其名称必须以 \"use\" 开头，可以调用其他 Hook。",
+      "metadata": {
+        "knowledgePointId": "69312ee167140fa9c5c2cc6b",
+        "loc": {
+          "lines": {
+            "from": 127,
+            "to": 141
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "示例：创建一个管理计数器的自定义 Hook\n```javascript\nfunction useCounter(initialCount = 0) {\n  const [count, setCount] = useState(initialCount);\n  \n  const increment = () => setCount(count + 1);\n  const decrement = () => setCount(count - 1);\n  const reset = () => setCount(initialCount);\n  \n  return { count, increment, decrement, reset };\n}\n```",
+      "metadata": {
+        "knowledgePointId": "69312ee167140fa9c5c2cc6b",
+        "loc": {
+          "lines": {
+            "from": 143,
+            "to": 154
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "使用自定义 Hook：\n```javascript\nfunction Counter() {\n  const { count, increment, decrement, reset } = useCounter(5);\n  \n  return (\n    <div>\n      <p>Count: {count}</p>\n      <button onClick={increment}>+</button>\n      <button onClick={decrement}>-</button>\n      <button onClick={reset}>Reset</button>\n    </div>\n  );\n}\n```\n\n## Hooks 最佳实践\n\n1. **遵循 Hooks 规则**\n   - 只能在函数组件的最顶层调用 Hook\n   - 只能在 React 的函数组件或自定义 Hook 中调用 Hook\n   - 使用 ESLint 插件 `eslint-plugin-react-hooks` 来强制这些规则",
+      "metadata": {
+        "knowledgePointId": "69312ee167140fa9c5c2cc6b",
+        "loc": {
+          "lines": {
+            "from": 156,
+            "to": 177
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "2. **优化性能**\n   - 使用 useCallback 和 useMemo 避免不必要的重新渲染\n   - 不要在 useEffect 中执行昂贵的计算\n   - 合理设置依赖数组\n\n3. **组织状态**\n   - 拆分相关状态为多个 useState 调用\n   - 使用 useReducer 管理复杂的状态逻辑\n   - 考虑使用状态管理库（如 Redux、MobX）处理全局状态\n\n4. **自定义 Hook 设计**\n   - 保持自定义 Hook 的单一职责\n   - 使用 useDebugValue 提高可调试性\n   - 考虑 Hook 的可组合性\n\n## Hooks 与 Class 组件比较\n\nHooks 解决了 Class 组件的多个问题：",
+      "metadata": {
+        "knowledgePointId": "69312ee167140fa9c5c2cc6b",
+        "loc": {
+          "lines": {
+            "from": 179,
+            "to": 196
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "## Hooks 与 Class 组件比较\n\nHooks 解决了 Class 组件的多个问题：\n\n1. **逻辑复用**：自定义 Hook 提供了比 HOC（高阶组件）和 Render Props 更简洁的逻辑复用方式\n2. **生命周期方法**：Hooks 允许将相关逻辑组织在一起，而不是分散在多个生命周期方法中\n3. **this 绑定**：Hooks 避免了 Class 组件中复杂的 this 绑定问题\n4. **代码可读性**：Hooks 使组件代码更加简洁和易于理解\n5. **测试**：Hooks 使组件的逻辑更易于独立测试\n\n## 未来展望\n\nReact 团队不断改进 Hooks API，未来可能会引入更多功能，如并发模式下的 Suspense 支持、更好的错误边界处理等。Hooks 已经成为 React 开发的主流方式，学习和掌握 Hooks 对于现代 React 开发者至关重要。\n\n通过合理使用 Hooks，可以构建出更加模块化、可维护和高性能的 React 应用。",
+      "metadata": {
+        "knowledgePointId": "69312ee167140fa9c5c2cc6b",
+        "loc": {
+          "lines": {
+            "from": 194,
+            "to": 208
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "## 什么是 Vue Composition API？\nVue Composition API 是 Vue 3 中引入的一种新的组件逻辑组织方式，它允许开发者基于逻辑关注点而不是选项类型来组织组件代码。与传统的 Options API 相比，Composition API 提供了更好的代码复用、类型推导和逻辑组织能力。\n\n## 核心概念\n\n### setup() 函数\nsetup() 函数是 Composition API 的入口点，它在组件创建之前执行，此时尚未创建组件实例。\n\n```javascript\nimport { ref, computed } from 'vue'\n\nexport default {\n  setup(props, context) {\n    // 组件逻辑\n    return {\n      // 暴露给模板的数据和方法\n    }\n  }\n}\n```\n\n### 响应式 API\n\n#### ref()\n用于创建一个响应式的引用类型数据：\n\n```javascript\nimport { ref } from 'vue'",
+      "metadata": {
+        "knowledgePointId": "69312fb2a83bfa62e0a6ac0d",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 28
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "```javascript\nimport { ref } from 'vue'\n\nconst count = ref(0)\nconsole.log(count.value) // 0\ncount.value++\nconsole.log(count.value) // 1\n```\n\n#### reactive()\n用于创建一个响应式的对象：\n\n```javascript\nimport { reactive } from 'vue'\n\nconst state = reactive({\n  count: 0,\n  message: 'Hello Vue'\n})\n\nstate.count++ // 响应式更新\n```\n\n#### computed()\n用于创建计算属性：\n\n```javascript\nimport { ref, computed } from 'vue'\n\nconst count = ref(0)\nconst doubled = computed(() => count.value * 2)",
+      "metadata": {
+        "knowledgePointId": "69312fb2a83bfa62e0a6ac0d",
+        "loc": {
+          "lines": {
+            "from": 27,
+            "to": 57
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "console.log(doubled.value) // 0\ncount.value++\nconsole.log(doubled.value) // 2\n```\n\n### 生命周期钩子\nComposition API 提供了与 Options API 对应的生命周期钩子函数，名称以 `on` 开头：\n\n```javascript\nimport { onMounted, onUpdated, onUnmounted } from 'vue'\n\nexport default {\n  setup() {\n    onMounted(() => {\n      console.log('组件已挂载')\n    })\n    \n    onUpdated(() => {\n      console.log('组件已更新')\n    })\n    \n    onUnmounted(() => {\n      console.log('组件已卸载')\n    })\n  }\n}\n```\n\n## 优势",
+      "metadata": {
+        "knowledgePointId": "69312fb2a83bfa62e0a6ac0d",
+        "loc": {
+          "lines": {
+            "from": 59,
+            "to": 87
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "## 优势\n\n1. **更好的代码复用**：通过组合函数（Composables）可以轻松地复用组件逻辑\n2. **更好的类型推导**：TypeScript 支持更加友好\n3. **更灵活的逻辑组织**：可以将相关的逻辑代码组织在一起\n4. **更小的打包体积**：Tree-shaking 支持更好\n\n## 组合函数示例\n\n下面是一个使用组合函数管理计数器状态的示例：\n\n```javascript\n// useCounter.js\nimport { ref, computed } from 'vue'",
+      "metadata": {
+        "knowledgePointId": "69312fb2a83bfa62e0a6ac0d",
+        "loc": {
+          "lines": {
+            "from": 87,
+            "to": 100
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "export function useCounter(initialValue = 0) {\n  const count = ref(initialValue)\n  const doubled = computed(() => count.value * 2)\n  \n  const increment = () => count.value++\n  const decrement = () => count.value--\n  const reset = () => count.value = initialValue\n  \n  return {\n    count,\n    doubled,\n    increment,\n    decrement,\n    reset\n  }\n}\n```\n\n在组件中使用：\n\n```javascript\nimport { useCounter } from './useCounter'",
+      "metadata": {
+        "knowledgePointId": "69312fb2a83bfa62e0a6ac0d",
+        "loc": {
+          "lines": {
+            "from": 102,
+            "to": 123
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "export default {\n  setup() {\n    const { count, doubled, increment, decrement } = useCounter(10)\n    \n    return {\n      count,\n      doubled,\n      increment,\n      decrement\n    }\n  }\n}\n```\n\n## 与 Options API 的对比\n\n| 特性 | Options API | Composition API |\n|------|-------------|-----------------|\n| 代码组织 | 按选项类型组织 | 按逻辑关注点组织 |\n| 代码复用 | Mixins / HOC | 组合函数 |\n| 类型支持 | 较差 | 优秀 |\n| Tree-shaking | 不友好 | 友好 |\n| 学习曲线 | 平缓 | 略陡 |",
+      "metadata": {
+        "knowledgePointId": "69312fb2a83bfa62e0a6ac0d",
+        "loc": {
+          "lines": {
+            "from": 125,
+            "to": 147
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "## 总结\nVue Composition API 为 Vue 开发者提供了一种更现代、更灵活的组件逻辑组织方式，特别适合构建大型复杂应用。它不仅提高了代码的可维护性和复用性，还增强了 TypeScript 的支持，是 Vue 3 中的一项重要特性。",
+      "metadata": {
+        "knowledgePointId": "69312fb2a83bfa62e0a6ac0d",
+        "loc": {
+          "lines": {
+            "from": 149,
+            "to": 150
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "React Hooks 是 React 16.8 版本引入的一项革命性特性，彻底改变了 React 组件的开发方式。它们允许在函数组件中使用状态、生命周期方法等 React 特性，而无需编写类组件。\n\n## 核心 Hooks 详解\n\n### useState\nuseState Hook 用于在函数组件中添加和管理状态。它返回一个包含当前状态值和更新函数的数组。\n\n基本用法：\n```javascript\nconst [count, setCount] = useState(0);\n```\n\n更新状态的方式有两种：\n1. 直接传递新值：`setCount(count + 1)`\n2. 传递更新函数：`setCount(prevCount => prevCount + 1)`（推荐在需要基于前一个状态更新时使用）\n\nuseState 可以管理任何类型的状态，包括基本类型、对象和数组。\n\n### useEffect\nuseEffect Hook 用于执行副作用操作，如数据获取、订阅或手动修改 DOM。",
+      "metadata": {
+        "knowledgePointId": "693147eda78fbd9fc944421c",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 20
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "基本用法：\n```javascript\nuseEffect(() => {\n  // 副作用逻辑\n  return () => {\n    // 清理函数（可选）\n  };\n}, [dependencies]); // 依赖数组\n```\n\n依赖数组控制副作用执行的时机：\n- 空数组 `[]`：仅在组件挂载时执行一次\n- 包含特定依赖：当依赖项发生变化时执行\n- 不提供依赖数组：在每次组件渲染后执行\n\n清理函数用于取消订阅或清除副作用，防止内存泄漏。\n\n### useContext\nuseContext Hook 用于在函数组件中订阅 React Context，无需使用 Context.Consumer。",
+      "metadata": {
+        "knowledgePointId": "693147eda78fbd9fc944421c",
+        "loc": {
+          "lines": {
+            "from": 22,
+            "to": 40
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "使用流程：\n1. 创建 Context：`const MyContext = createContext(defaultValue)`\n2. 使用 Context Provider 包裹组件树：`<MyContext.Provider value={value}>`\n3. 在组件中使用 useContext：`const value = useContext(MyContext)`\n\nuseContext 接收一个 Context 对象并返回该 Context 的当前值。\n\n### useReducer\nuseReducer Hook 是 useState 的替代方案，适用于管理复杂的状态逻辑。\n\n基本用法：\n```javascript\nconst [state, dispatch] = useReducer(reducer, initialState, init);\n```",
+      "metadata": {
+        "knowledgePointId": "693147eda78fbd9fc944421c",
+        "loc": {
+          "lines": {
+            "from": 42,
+            "to": 55
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "reducer 函数接收当前状态和一个 action，并返回新状态：\n```javascript\nfunction reducer(state, action) {\n  switch (action.type) {\n    case 'increment':\n      return { count: state.count + 1 };\n    case 'decrement':\n      return { count: state.count - 1 };\n    default:\n      return state;\n  }\n}\n```\n\nuseReducer 特别适合管理具有多个子值的状态，或者当状态更新逻辑复杂时使用。\n\n## 高级 Hooks\n\n### useCallback\nuseCallback Hook 用于记忆函数，避免在每次渲染时重新创建函数引用，优化子组件的性能。",
+      "metadata": {
+        "knowledgePointId": "693147eda78fbd9fc944421c",
+        "loc": {
+          "lines": {
+            "from": 57,
+            "to": 76
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "基本用法：\n```javascript\nconst memoizedCallback = useCallback(\n  () => {\n    doSomething(a, b);\n  },\n  [a, b], // 依赖数组\n);\n```\n\nuseCallback 接收一个内联回调函数和一个依赖数组，返回该回调函数的记忆版本。\n\n### useMemo\nuseMemo Hook 用于记忆计算结果，避免在每次渲染时重复昂贵的计算。\n\n基本用法：\n```javascript\nconst memoizedValue = useMemo(() => computeExpensiveValue(a, b), [a, b]);\n```\n\nuseMemo 接收一个创建值的函数和一个依赖数组，仅在依赖项发生变化时重新计算记忆值。\n\n### useRef\nuseRef Hook 用于创建一个可变的 ref 对象，其 .current 属性可以保存任何值。",
+      "metadata": {
+        "knowledgePointId": "693147eda78fbd9fc944421c",
+        "loc": {
+          "lines": {
+            "from": 78,
+            "to": 101
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "主要用途：\n1. 访问 DOM 节点：`const inputRef = useRef(null);`\n2. 保存可变值（不会触发重渲染）：`const countRef = useRef(0);`\n\nuseRef 返回的 ref 对象在组件的整个生命周期内保持不变。\n\n### useImperativeHandle\nuseImperativeHandle Hook 用于自定义暴露给父组件的 ref 接口。\n\n基本用法：\n```javascript\nuseImperativeHandle(ref, () => ({\n  focus: () => {\n    inputRef.current.focus();\n  },\n  scrollIntoView: () => {\n    inputRef.current.scrollIntoView();\n  },\n}));\n```\n\n### useLayoutEffect\nuseLayoutEffect Hook 的 API 与 useEffect 相同，但它会在所有 DOM 变更后同步调用副作用。",
+      "metadata": {
+        "knowledgePointId": "693147eda78fbd9fc944421c",
+        "loc": {
+          "lines": {
+            "from": 103,
+            "to": 125
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "主要用于需要在 DOM 更新后立即执行的操作，如测量 DOM 节点的尺寸或位置。\n\n### useDebugValue\nuseDebugValue Hook 用于在 React DevTools 中显示自定义 Hook 的标签和值，便于调试。\n\n基本用法：\n```javascript\nuseDebugValue(value);\n// 或使用格式化函数\nuseDebugValue(date, date => date.toDateString());\n```\n\n## 自定义 Hook\n\n自定义 Hook 是一种重用状态逻辑的机制，其名称必须以 \"use\" 开头，可以调用其他 Hook。",
+      "metadata": {
+        "knowledgePointId": "693147eda78fbd9fc944421c",
+        "loc": {
+          "lines": {
+            "from": 127,
+            "to": 141
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "示例：创建一个管理计数器的自定义 Hook\n```javascript\nfunction useCounter(initialCount = 0) {\n  const [count, setCount] = useState(initialCount);\n  \n  const increment = () => setCount(count + 1);\n  const decrement = () => setCount(count - 1);\n  const reset = () => setCount(initialCount);\n  \n  return { count, increment, decrement, reset };\n}\n```",
+      "metadata": {
+        "knowledgePointId": "693147eda78fbd9fc944421c",
+        "loc": {
+          "lines": {
+            "from": 143,
+            "to": 154
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "使用自定义 Hook：\n```javascript\nfunction Counter() {\n  const { count, increment, decrement, reset } = useCounter(5);\n  \n  return (\n    <div>\n      <p>Count: {count}</p>\n      <button onClick={increment}>+</button>\n      <button onClick={decrement}>-</button>\n      <button onClick={reset}>Reset</button>\n    </div>\n  );\n}\n```\n\n## Hooks 最佳实践\n\n1. **遵循 Hooks 规则**\n   - 只能在函数组件的最顶层调用 Hook\n   - 只能在 React 的函数组件或自定义 Hook 中调用 Hook\n   - 使用 ESLint 插件 `eslint-plugin-react-hooks` 来强制这些规则",
+      "metadata": {
+        "knowledgePointId": "693147eda78fbd9fc944421c",
+        "loc": {
+          "lines": {
+            "from": 156,
+            "to": 177
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "2. **优化性能**\n   - 使用 useCallback 和 useMemo 避免不必要的重新渲染\n   - 不要在 useEffect 中执行昂贵的计算\n   - 合理设置依赖数组\n\n3. **组织状态**\n   - 拆分相关状态为多个 useState 调用\n   - 使用 useReducer 管理复杂的状态逻辑\n   - 考虑使用状态管理库（如 Redux、MobX）处理全局状态\n\n4. **自定义 Hook 设计**\n   - 保持自定义 Hook 的单一职责\n   - 使用 useDebugValue 提高可调试性\n   - 考虑 Hook 的可组合性\n\n## Hooks 与 Class 组件比较\n\nHooks 解决了 Class 组件的多个问题：",
+      "metadata": {
+        "knowledgePointId": "693147eda78fbd9fc944421c",
+        "loc": {
+          "lines": {
+            "from": 179,
+            "to": 196
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "## Hooks 与 Class 组件比较\n\nHooks 解决了 Class 组件的多个问题：\n\n1. **逻辑复用**：自定义 Hook 提供了比 HOC（高阶组件）和 Render Props 更简洁的逻辑复用方式\n2. **生命周期方法**：Hooks 允许将相关逻辑组织在一起，而不是分散在多个生命周期方法中\n3. **this 绑定**：Hooks 避免了 Class 组件中复杂的 this 绑定问题\n4. **代码可读性**：Hooks 使组件代码更加简洁和易于理解\n5. **测试**：Hooks 使组件的逻辑更易于独立测试\n\n## 未来展望\n\nReact 团队不断改进 Hooks API，未来可能会引入更多功能，如并发模式下的 Suspense 支持、更好的错误边界处理等。Hooks 已经成为 React 开发的主流方式，学习和掌握 Hooks 对于现代 React 开发者至关重要。\n\n通过合理使用 Hooks，可以构建出更加模块化、可维护和高性能的 React 应用。",
+      "metadata": {
+        "knowledgePointId": "693147eda78fbd9fc944421c",
+        "loc": {
+          "lines": {
+            "from": 194,
+            "to": 208
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "## 什么是 Vue Composition API？\nVue Composition API 是 Vue 3 中引入的一种新的组件逻辑组织方式，它允许开发者基于逻辑关注点而不是选项类型来组织组件代码。与传统的 Options API 相比，Composition API 提供了更好的代码复用、类型推导和逻辑组织能力。\n\n## 核心概念\n\n### setup() 函数\nsetup() 函数是 Composition API 的入口点，它在组件创建之前执行，此时尚未创建组件实例。\n\n```javascript\nimport { ref, computed } from 'vue'\n\nexport default {\n  setup(props, context) {\n    // 组件逻辑\n    return {\n      // 暴露给模板的数据和方法\n    }\n  }\n}\n```\n\n### 响应式 API\n\n#### ref()\n用于创建一个响应式的引用类型数据：\n\n```javascript\nimport { ref } from 'vue'",
+      "metadata": {
+        "knowledgePointId": "693148092a2d40e8af06578f",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 28
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "```javascript\nimport { ref } from 'vue'\n\nconst count = ref(0)\nconsole.log(count.value) // 0\ncount.value++\nconsole.log(count.value) // 1\n```\n\n#### reactive()\n用于创建一个响应式的对象：\n\n```javascript\nimport { reactive } from 'vue'\n\nconst state = reactive({\n  count: 0,\n  message: 'Hello Vue'\n})\n\nstate.count++ // 响应式更新\n```\n\n#### computed()\n用于创建计算属性：\n\n```javascript\nimport { ref, computed } from 'vue'\n\nconst count = ref(0)\nconst doubled = computed(() => count.value * 2)",
+      "metadata": {
+        "knowledgePointId": "693148092a2d40e8af06578f",
+        "loc": {
+          "lines": {
+            "from": 27,
+            "to": 57
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "console.log(doubled.value) // 0\ncount.value++\nconsole.log(doubled.value) // 2\n```\n\n### 生命周期钩子\nComposition API 提供了与 Options API 对应的生命周期钩子函数，名称以 `on` 开头：\n\n```javascript\nimport { onMounted, onUpdated, onUnmounted } from 'vue'\n\nexport default {\n  setup() {\n    onMounted(() => {\n      console.log('组件已挂载')\n    })\n    \n    onUpdated(() => {\n      console.log('组件已更新')\n    })\n    \n    onUnmounted(() => {\n      console.log('组件已卸载')\n    })\n  }\n}\n```\n\n## 优势",
+      "metadata": {
+        "knowledgePointId": "693148092a2d40e8af06578f",
+        "loc": {
+          "lines": {
+            "from": 59,
+            "to": 87
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "## 优势\n\n1. **更好的代码复用**：通过组合函数（Composables）可以轻松地复用组件逻辑\n2. **更好的类型推导**：TypeScript 支持更加友好\n3. **更灵活的逻辑组织**：可以将相关的逻辑代码组织在一起\n4. **更小的打包体积**：Tree-shaking 支持更好\n\n## 组合函数示例\n\n下面是一个使用组合函数管理计数器状态的示例：\n\n```javascript\n// useCounter.js\nimport { ref, computed } from 'vue'",
+      "metadata": {
+        "knowledgePointId": "693148092a2d40e8af06578f",
+        "loc": {
+          "lines": {
+            "from": 87,
+            "to": 100
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "export function useCounter(initialValue = 0) {\n  const count = ref(initialValue)\n  const doubled = computed(() => count.value * 2)\n  \n  const increment = () => count.value++\n  const decrement = () => count.value--\n  const reset = () => count.value = initialValue\n  \n  return {\n    count,\n    doubled,\n    increment,\n    decrement,\n    reset\n  }\n}\n```\n\n在组件中使用：\n\n```javascript\nimport { useCounter } from './useCounter'",
+      "metadata": {
+        "knowledgePointId": "693148092a2d40e8af06578f",
+        "loc": {
+          "lines": {
+            "from": 102,
+            "to": 123
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "export default {\n  setup() {\n    const { count, doubled, increment, decrement } = useCounter(10)\n    \n    return {\n      count,\n      doubled,\n      increment,\n      decrement\n    }\n  }\n}\n```\n\n## 与 Options API 的对比\n\n| 特性 | Options API | Composition API |\n|------|-------------|-----------------|\n| 代码组织 | 按选项类型组织 | 按逻辑关注点组织 |\n| 代码复用 | Mixins / HOC | 组合函数 |\n| 类型支持 | 较差 | 优秀 |\n| Tree-shaking | 不友好 | 友好 |\n| 学习曲线 | 平缓 | 略陡 |",
+      "metadata": {
+        "knowledgePointId": "693148092a2d40e8af06578f",
+        "loc": {
+          "lines": {
+            "from": 125,
+            "to": 147
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "## 总结\nVue Composition API 为 Vue 开发者提供了一种更现代、更灵活的组件逻辑组织方式，特别适合构建大型复杂应用。它不仅提高了代码的可维护性和复用性，还增强了 TypeScript 的支持，是 Vue 3 中的一项重要特性。",
+      "metadata": {
+        "knowledgePointId": "693148092a2d40e8af06578f",
+        "loc": {
+          "lines": {
+            "from": 149,
+            "to": 150
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "React Hooks 是 React 16.8 版本引入的一项革命性特性，彻底改变了 React 组件的开发方式。它们允许在函数组件中使用状态、生命周期方法等 React 特性，而无需编写类组件。\n\n## 核心 Hooks 详解\n\n### useState\nuseState Hook 用于在函数组件中添加和管理状态。它返回一个包含当前状态值和更新函数的数组。\n\n基本用法：\n```javascript\nconst [count, setCount] = useState(0);\n```\n\n更新状态的方式有两种：\n1. 直接传递新值：`setCount(count + 1)`\n2. 传递更新函数：`setCount(prevCount => prevCount + 1)`（推荐在需要基于前一个状态更新时使用）\n\nuseState 可以管理任何类型的状态，包括基本类型、对象和数组。\n\n### useEffect\nuseEffect Hook 用于执行副作用操作，如数据获取、订阅或手动修改 DOM。",
+      "metadata": {
+        "knowledgePointId": "6931486f7ea30137011f9665",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 20
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "基本用法：\n```javascript\nuseEffect(() => {\n  // 副作用逻辑\n  return () => {\n    // 清理函数（可选）\n  };\n}, [dependencies]); // 依赖数组\n```\n\n依赖数组控制副作用执行的时机：\n- 空数组 `[]`：仅在组件挂载时执行一次\n- 包含特定依赖：当依赖项发生变化时执行\n- 不提供依赖数组：在每次组件渲染后执行\n\n清理函数用于取消订阅或清除副作用，防止内存泄漏。\n\n### useContext\nuseContext Hook 用于在函数组件中订阅 React Context，无需使用 Context.Consumer。",
+      "metadata": {
+        "knowledgePointId": "6931486f7ea30137011f9665",
+        "loc": {
+          "lines": {
+            "from": 22,
+            "to": 40
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "使用流程：\n1. 创建 Context：`const MyContext = createContext(defaultValue)`\n2. 使用 Context Provider 包裹组件树：`<MyContext.Provider value={value}>`\n3. 在组件中使用 useContext：`const value = useContext(MyContext)`\n\nuseContext 接收一个 Context 对象并返回该 Context 的当前值。\n\n### useReducer\nuseReducer Hook 是 useState 的替代方案，适用于管理复杂的状态逻辑。\n\n基本用法：\n```javascript\nconst [state, dispatch] = useReducer(reducer, initialState, init);\n```",
+      "metadata": {
+        "knowledgePointId": "6931486f7ea30137011f9665",
+        "loc": {
+          "lines": {
+            "from": 42,
+            "to": 55
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "reducer 函数接收当前状态和一个 action，并返回新状态：\n```javascript\nfunction reducer(state, action) {\n  switch (action.type) {\n    case 'increment':\n      return { count: state.count + 1 };\n    case 'decrement':\n      return { count: state.count - 1 };\n    default:\n      return state;\n  }\n}\n```\n\nuseReducer 特别适合管理具有多个子值的状态，或者当状态更新逻辑复杂时使用。\n\n## 高级 Hooks\n\n### useCallback\nuseCallback Hook 用于记忆函数，避免在每次渲染时重新创建函数引用，优化子组件的性能。",
+      "metadata": {
+        "knowledgePointId": "6931486f7ea30137011f9665",
+        "loc": {
+          "lines": {
+            "from": 57,
+            "to": 76
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "基本用法：\n```javascript\nconst memoizedCallback = useCallback(\n  () => {\n    doSomething(a, b);\n  },\n  [a, b], // 依赖数组\n);\n```\n\nuseCallback 接收一个内联回调函数和一个依赖数组，返回该回调函数的记忆版本。\n\n### useMemo\nuseMemo Hook 用于记忆计算结果，避免在每次渲染时重复昂贵的计算。\n\n基本用法：\n```javascript\nconst memoizedValue = useMemo(() => computeExpensiveValue(a, b), [a, b]);\n```\n\nuseMemo 接收一个创建值的函数和一个依赖数组，仅在依赖项发生变化时重新计算记忆值。\n\n### useRef\nuseRef Hook 用于创建一个可变的 ref 对象，其 .current 属性可以保存任何值。",
+      "metadata": {
+        "knowledgePointId": "6931486f7ea30137011f9665",
+        "loc": {
+          "lines": {
+            "from": 78,
+            "to": 101
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "主要用途：\n1. 访问 DOM 节点：`const inputRef = useRef(null);`\n2. 保存可变值（不会触发重渲染）：`const countRef = useRef(0);`\n\nuseRef 返回的 ref 对象在组件的整个生命周期内保持不变。\n\n### useImperativeHandle\nuseImperativeHandle Hook 用于自定义暴露给父组件的 ref 接口。\n\n基本用法：\n```javascript\nuseImperativeHandle(ref, () => ({\n  focus: () => {\n    inputRef.current.focus();\n  },\n  scrollIntoView: () => {\n    inputRef.current.scrollIntoView();\n  },\n}));\n```\n\n### useLayoutEffect\nuseLayoutEffect Hook 的 API 与 useEffect 相同，但它会在所有 DOM 变更后同步调用副作用。",
+      "metadata": {
+        "knowledgePointId": "6931486f7ea30137011f9665",
+        "loc": {
+          "lines": {
+            "from": 103,
+            "to": 125
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "主要用于需要在 DOM 更新后立即执行的操作，如测量 DOM 节点的尺寸或位置。\n\n### useDebugValue\nuseDebugValue Hook 用于在 React DevTools 中显示自定义 Hook 的标签和值，便于调试。\n\n基本用法：\n```javascript\nuseDebugValue(value);\n// 或使用格式化函数\nuseDebugValue(date, date => date.toDateString());\n```\n\n## 自定义 Hook\n\n自定义 Hook 是一种重用状态逻辑的机制，其名称必须以 \"use\" 开头，可以调用其他 Hook。",
+      "metadata": {
+        "knowledgePointId": "6931486f7ea30137011f9665",
+        "loc": {
+          "lines": {
+            "from": 127,
+            "to": 141
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "示例：创建一个管理计数器的自定义 Hook\n```javascript\nfunction useCounter(initialCount = 0) {\n  const [count, setCount] = useState(initialCount);\n  \n  const increment = () => setCount(count + 1);\n  const decrement = () => setCount(count - 1);\n  const reset = () => setCount(initialCount);\n  \n  return { count, increment, decrement, reset };\n}\n```",
+      "metadata": {
+        "knowledgePointId": "6931486f7ea30137011f9665",
+        "loc": {
+          "lines": {
+            "from": 143,
+            "to": 154
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "使用自定义 Hook：\n```javascript\nfunction Counter() {\n  const { count, increment, decrement, reset } = useCounter(5);\n  \n  return (\n    <div>\n      <p>Count: {count}</p>\n      <button onClick={increment}>+</button>\n      <button onClick={decrement}>-</button>\n      <button onClick={reset}>Reset</button>\n    </div>\n  );\n}\n```\n\n## Hooks 最佳实践\n\n1. **遵循 Hooks 规则**\n   - 只能在函数组件的最顶层调用 Hook\n   - 只能在 React 的函数组件或自定义 Hook 中调用 Hook\n   - 使用 ESLint 插件 `eslint-plugin-react-hooks` 来强制这些规则",
+      "metadata": {
+        "knowledgePointId": "6931486f7ea30137011f9665",
+        "loc": {
+          "lines": {
+            "from": 156,
+            "to": 177
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "2. **优化性能**\n   - 使用 useCallback 和 useMemo 避免不必要的重新渲染\n   - 不要在 useEffect 中执行昂贵的计算\n   - 合理设置依赖数组\n\n3. **组织状态**\n   - 拆分相关状态为多个 useState 调用\n   - 使用 useReducer 管理复杂的状态逻辑\n   - 考虑使用状态管理库（如 Redux、MobX）处理全局状态\n\n4. **自定义 Hook 设计**\n   - 保持自定义 Hook 的单一职责\n   - 使用 useDebugValue 提高可调试性\n   - 考虑 Hook 的可组合性\n\n## Hooks 与 Class 组件比较\n\nHooks 解决了 Class 组件的多个问题：",
+      "metadata": {
+        "knowledgePointId": "6931486f7ea30137011f9665",
+        "loc": {
+          "lines": {
+            "from": 179,
+            "to": 196
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "## Hooks 与 Class 组件比较\n\nHooks 解决了 Class 组件的多个问题：\n\n1. **逻辑复用**：自定义 Hook 提供了比 HOC（高阶组件）和 Render Props 更简洁的逻辑复用方式\n2. **生命周期方法**：Hooks 允许将相关逻辑组织在一起，而不是分散在多个生命周期方法中\n3. **this 绑定**：Hooks 避免了 Class 组件中复杂的 this 绑定问题\n4. **代码可读性**：Hooks 使组件代码更加简洁和易于理解\n5. **测试**：Hooks 使组件的逻辑更易于独立测试\n\n## 未来展望\n\nReact 团队不断改进 Hooks API，未来可能会引入更多功能，如并发模式下的 Suspense 支持、更好的错误边界处理等。Hooks 已经成为 React 开发的主流方式，学习和掌握 Hooks 对于现代 React 开发者至关重要。\n\n通过合理使用 Hooks，可以构建出更加模块化、可维护和高性能的 React 应用。",
+      "metadata": {
+        "knowledgePointId": "6931486f7ea30137011f9665",
+        "loc": {
+          "lines": {
+            "from": 194,
+            "to": 208
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "## 什么是 Vue Composition API？\nVue Composition API 是 Vue 3 中引入的一种新的组件逻辑组织方式，它允许开发者基于逻辑关注点而不是选项类型来组织组件代码。与传统的 Options API 相比，Composition API 提供了更好的代码复用、类型推导和逻辑组织能力。\n\n## 核心概念\n\n### setup() 函数\nsetup() 函数是 Composition API 的入口点，它在组件创建之前执行，此时尚未创建组件实例。\n\n```javascript\nimport { ref, computed } from 'vue'\n\nexport default {\n  setup(props, context) {\n    // 组件逻辑\n    return {\n      // 暴露给模板的数据和方法\n    }\n  }\n}\n```\n\n### 响应式 API\n\n#### ref()\n用于创建一个响应式的引用类型数据：\n\n```javascript\nimport { ref } from 'vue'",
+      "metadata": {
+        "knowledgePointId": "6931487e823e59db50cb6db0",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 28
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "```javascript\nimport { ref } from 'vue'\n\nconst count = ref(0)\nconsole.log(count.value) // 0\ncount.value++\nconsole.log(count.value) // 1\n```\n\n#### reactive()\n用于创建一个响应式的对象：\n\n```javascript\nimport { reactive } from 'vue'\n\nconst state = reactive({\n  count: 0,\n  message: 'Hello Vue'\n})\n\nstate.count++ // 响应式更新\n```\n\n#### computed()\n用于创建计算属性：\n\n```javascript\nimport { ref, computed } from 'vue'\n\nconst count = ref(0)\nconst doubled = computed(() => count.value * 2)",
+      "metadata": {
+        "knowledgePointId": "6931487e823e59db50cb6db0",
+        "loc": {
+          "lines": {
+            "from": 27,
+            "to": 57
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "console.log(doubled.value) // 0\ncount.value++\nconsole.log(doubled.value) // 2\n```\n\n### 生命周期钩子\nComposition API 提供了与 Options API 对应的生命周期钩子函数，名称以 `on` 开头：\n\n```javascript\nimport { onMounted, onUpdated, onUnmounted } from 'vue'\n\nexport default {\n  setup() {\n    onMounted(() => {\n      console.log('组件已挂载')\n    })\n    \n    onUpdated(() => {\n      console.log('组件已更新')\n    })\n    \n    onUnmounted(() => {\n      console.log('组件已卸载')\n    })\n  }\n}\n```\n\n## 优势",
+      "metadata": {
+        "knowledgePointId": "6931487e823e59db50cb6db0",
+        "loc": {
+          "lines": {
+            "from": 59,
+            "to": 87
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "## 优势\n\n1. **更好的代码复用**：通过组合函数（Composables）可以轻松地复用组件逻辑\n2. **更好的类型推导**：TypeScript 支持更加友好\n3. **更灵活的逻辑组织**：可以将相关的逻辑代码组织在一起\n4. **更小的打包体积**：Tree-shaking 支持更好\n\n## 组合函数示例\n\n下面是一个使用组合函数管理计数器状态的示例：\n\n```javascript\n// useCounter.js\nimport { ref, computed } from 'vue'",
+      "metadata": {
+        "knowledgePointId": "6931487e823e59db50cb6db0",
+        "loc": {
+          "lines": {
+            "from": 87,
+            "to": 100
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "export function useCounter(initialValue = 0) {\n  const count = ref(initialValue)\n  const doubled = computed(() => count.value * 2)\n  \n  const increment = () => count.value++\n  const decrement = () => count.value--\n  const reset = () => count.value = initialValue\n  \n  return {\n    count,\n    doubled,\n    increment,\n    decrement,\n    reset\n  }\n}\n```\n\n在组件中使用：\n\n```javascript\nimport { useCounter } from './useCounter'",
+      "metadata": {
+        "knowledgePointId": "6931487e823e59db50cb6db0",
+        "loc": {
+          "lines": {
+            "from": 102,
+            "to": 123
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "export default {\n  setup() {\n    const { count, doubled, increment, decrement } = useCounter(10)\n    \n    return {\n      count,\n      doubled,\n      increment,\n      decrement\n    }\n  }\n}\n```\n\n## 与 Options API 的对比\n\n| 特性 | Options API | Composition API |\n|------|-------------|-----------------|\n| 代码组织 | 按选项类型组织 | 按逻辑关注点组织 |\n| 代码复用 | Mixins / HOC | 组合函数 |\n| 类型支持 | 较差 | 优秀 |\n| Tree-shaking | 不友好 | 友好 |\n| 学习曲线 | 平缓 | 略陡 |",
+      "metadata": {
+        "knowledgePointId": "6931487e823e59db50cb6db0",
+        "loc": {
+          "lines": {
+            "from": 125,
+            "to": 147
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "## 总结\nVue Composition API 为 Vue 开发者提供了一种更现代、更灵活的组件逻辑组织方式，特别适合构建大型复杂应用。它不仅提高了代码的可维护性和复用性，还增强了 TypeScript 的支持，是 Vue 3 中的一项重要特性。",
+      "metadata": {
+        "knowledgePointId": "6931487e823e59db50cb6db0",
+        "loc": {
+          "lines": {
+            "from": 149,
+            "to": 150
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "物理是研究物质、能量、空间和时间及其相互关系的科学...",
+      "metadata": {
+        "knowledgePointId": "693990c30362f6c708a777c7",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "量子纠缠是量子力学中两个或多个粒子相互作用后形成的整体关联状态，其核心是粒子状态无法独立描述，测量一个会瞬时确定另一个的状态，且这种关联不依赖空间距离，无法用经典物理解释。以下从核心概念、关键特性、理论与实验验证、应用四个方面展开说明。一、核心定义与本质量子纠缠指复合量子系统的量子态无法分解为单个粒子量子态的张量积，必须用整体波函数描述。二、关键特性非局域性：爱因斯坦曾称其为 “鬼魅般的超距作用”，测量一个粒子会瞬时影响远方粒子状态，这一现象已被贝尔不等式实验反复验证，否定了局域隐变量理论。但这并非超光速通信 —— 无法传递经典信息，不违背相对论。不可分性：纠缠系统是不可分割的整体，不能单独描述每个粒子的完整状态，只能统一描述系统整体性质。测量坍缩的关联性：测量行为会导致整个纠缠态坍缩，而非仅影响被测量粒子，结果具有严格相关性（如自旋相反、偏振正交等）。三、理论与实验发展理论起源：1935 年爱因斯坦、波多尔斯基、罗森提出 EPR 悖论，质疑量子力学完备性；薛定谔同年创造 “纠缠” 术语并深化该概念。实验验证：1964 年贝尔提出贝尔不等式，为检验局域隐变量提供数学工具；1982",
+      "metadata": {
+        "knowledgePointId": "693a65f400fa528a328bb47d",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "术语并深化该概念。实验验证：1964 年贝尔提出贝尔不等式，为检验局域隐变量提供数学工具；1982 年阿斯佩等人首次实验证实贝尔不等式被违反，支持量子纠缠的非局域性；此后不断升级的实验（如无漏洞贝尔实验）进一步巩固了这一结论。四、主要应用应用领域核心原理典型场景量子通信利用纠缠态实现安全密钥分发，窃听会破坏纠缠，可被即时发现量子密钥分发（QKD）网络量子计算纠缠态是量子并行计算的基础，可实现多量子比特的相干操作超导量子计算机、光量子计算量子隐形传态借助纠缠态传输未知量子态，而非粒子本身量子信息远程传递量子传感利用纠缠增强测量精度，突破经典噪声极限超高精度磁场 / 重力场测量总结量子纠缠是量子力学的核心现象，其非局域性与不可分性颠覆了经典物理的局域实在论，是量子信息科学与量子技术的基础，目前已从理论走向实用，推动量子通信、计算等领域快速发展。",
+      "metadata": {
+        "knowledgePointId": "693a65f400fa528a328bb47d",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "量子纠缠是量子力学中两个或多个粒子相互作用后形成的整体关联状态，其核心是粒子状态无法独立描述，测量一个会瞬时确定另一个的状态，且这种关联不依赖空间距离，无法用经典物理解释。以下从核心概念、关键特性、理论与实验验证、应用四个方面展开说明。一、核心定义与本质量子纠缠指复合量子系统的量子态无法分解为单个粒子量子态的张量积，必须用整体波函数描述。例如两电子的自旋单态（贝尔态之一）：|Ψ⟩ = 1/√2（|↑↓⟩ − |↓↑⟩）该式无法写成 |ψ₁⟩⊗|ψ₂⟩，意味着两电子的自旋状态相互绑定，测量前无独立确定值，测量时才同时坍缩到相反状态。二、关键特性非局域性：爱因斯坦曾称其为 “鬼魅般的超距作用”，测量一个粒子会瞬时影响远方粒子状态，这一现象已被贝尔不等式实验反复验证，否定了局域隐变量理论。但这并非超光速通信 —— 无法传递经典信息，不违背相对论。不可分性：纠缠系统是不可分割的整体，不能单独描述每个粒子的完整状态，只能统一描述系统整体性质。测量坍缩的关联性：测量行为会导致整个纠缠态坍缩，而非仅影响被测量粒子，结果具有严格相关性（如自旋相反、偏振正交等）。三、理论与实验发展理论起源：1935",
+      "metadata": {
+        "knowledgePointId": "693a66f9cf51d2b2d55c0e31",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "年爱因斯坦、波多尔斯基、罗森提出 EPR 悖论，质疑量子力学完备性；薛定谔同年创造 “纠缠” 术语并深化该概念。实验验证：1964 年贝尔提出贝尔不等式，为检验局域隐变量提供数学工具；1982 年阿斯佩等人首次实验证实贝尔不等式被违反，支持量子纠缠的非局域性；此后不断升级的实验（如无漏洞贝尔实验）进一步巩固了这一结论。四、主要应用应用领域核心原理典型场景量子通信利用纠缠态实现安全密钥分发，窃听会破坏纠缠，可被即时发现量子密钥分发（QKD）网络量子计算纠缠态是量子并行计算的基础，可实现多量子比特的相干操作超导量子计算机、光量子计算量子隐形传态借助纠缠态传输未知量子态，而非粒子本身量子信息远程传递量子传感利用纠缠增强测量精度，突破经典噪声极限超高精度磁场 / 重力场测量总结量子纠缠是量子力学的核心现象，其非局域性与不可分性颠覆了经典物理的局域实在论，是量子信息科学与量子技术的基础，目前已从理论走向实用，推动量子通信、计算等领域快速发展。",
+      "metadata": {
+        "knowledgePointId": "693a66f9cf51d2b2d55c0e31",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "物理地址",
+      "metadata": {
+        "knowledgePointId": "693a6709078fd074ff643cae",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "量子纠缠是量子力学中两个或多个粒子相互作用后形成的整体关联状态，其核心是粒子状态无法独立描述，测量一个会瞬时确定另一个的状态，且这种关联不依赖空间距离，无法用经典物理解释。以下从核心概念、关键特性、理论与实验验证、应用四个方面展开说明。一、核心定义与本质量子纠缠指复合量子系统的量子态无法分解为单个粒子量子态的张量积，必须用整体波函数描述。例如两电子的自旋单态（贝尔态之一）：|Ψ⟩ = 1/√2（|↑↓⟩ − |↓↑⟩）该式无法写成 |ψ₁⟩⊗|ψ₂⟩，意味着两电子的自旋状态相互绑定，测量前无独立确定值，测量时才同时坍缩到相反状态。二、关键特性非局域性：爱因斯坦曾称其为 “鬼魅般的超距作用”，测量一个粒子会瞬时影响远方粒子状态，这一现象已被贝尔不等式实验反复验证，否定了局域隐变量理论。但这并非超光速通信 —— 无法传递经典信息，不违背相对论。不可分性：纠缠系统是不可分割的整体，不能单独描述每个粒子的完整状态，只能统一描述系统整体性质。测量坍缩的关联性：测量行为会导致整个纠缠态坍缩，而非仅影响被测量粒子，结果具有严格相关性（如自旋相反、偏振正交等）。三、理论与实验发展理论起源：1935",
+      "metadata": {
+        "knowledgePointId": "693a673f64dff7b076dc8f1e",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "年爱因斯坦、波多尔斯基、罗森提出 EPR 悖论，质疑量子力学完备性；薛定谔同年创造 “纠缠” 术语并深化该概念。实验验证：1964 年贝尔提出贝尔不等式，为检验局域隐变量提供数学工具；1982 年阿斯佩等人首次实验证实贝尔不等式被违反，支持量子纠缠的非局域性；此后不断升级的实验（如无漏洞贝尔实验）进一步巩固了这一结论。四、主要应用应用领域核心原理典型场景量子通信利用纠缠态实现安全密钥分发，窃听会破坏纠缠，可被即时发现量子密钥分发（QKD）网络量子计算纠缠态是量子并行计算的基础，可实现多量子比特的相干操作超导量子计算机、光量子计算量子隐形传态借助纠缠态传输未知量子态，而非粒子本身量子信息远程传递量子传感利用纠缠增强测量精度，突破经典噪声极限超高精度磁场 / 重力场测量总结量子纠缠是量子力学的核心现象，其非局域性与不可分性颠覆了经典物理的局域实在论，是量子信息科学与量子技术的基础，目前已从理论走向实用，推动量子通信、计算等领域快速发展。",
+      "metadata": {
+        "knowledgePointId": "693a673f64dff7b076dc8f1e",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "vvvvvv",
+      "metadata": {
+        "knowledgePointId": "693a690a3f6329e14b312ec6",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "量子纠缠是量子力学中两个或多个粒子相互作用后形成的整体关联状态，其核心是粒子状态无法独立描述，测量一个会瞬时确定另一个的状态，且这种关联不依赖空间距离，无法用经典物理解释。以下从核心概念、关键特性、理论与实验验证、应用四个方面展开说明。一、核心定义与本质量子纠缠指复合量子系统的量子态无法分解为单个粒子量子态的张量积，必须用整体波函数描述。例如两电子的自旋单态（贝尔态之一）：|Ψ⟩ = 1/√2（|↑↓⟩ − |↓↑⟩）该式无法写成 |ψ₁⟩⊗|ψ₂⟩，意味着两电子的自旋状态相互绑定，测量前无独立确定值，测量时才同时坍缩到相反状态。二、关键特性非局域性：爱因斯坦曾称其为 “鬼魅般的超距作用”，测量一个粒子会瞬时影响远方粒子状态，这一现象已被贝尔不等式实验反复验证，否定了局域隐变量理论。但这并非超光速通信 —— 无法传递经典信息，不违背相对论。不可分性：纠缠系统是不可分割的整体，不能单独描述每个粒子的完整状态，只能统一描述系统整体性质。测量坍缩的关联性：测量行为会导致整个纠缠态坍缩，而非仅影响被测量粒子，结果具有严格相关性（如自旋相反、偏振正交等）。三、理论与实验发展理论起源：1935",
+      "metadata": {
+        "knowledgePointId": "693a692afbb20fb0badf4e00",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "年爱因斯坦、波多尔斯基、罗森提出 EPR 悖论，质疑量子力学完备性；薛定谔同年创造 “纠缠” 术语并深化该概念。实验验证：1964 年贝尔提出贝尔不等式，为检验局域隐变量提供数学工具；1982 年阿斯佩等人首次实验证实贝尔不等式被违反，支持量子纠缠的非局域性；此后不断升级的实验（如无漏洞贝尔实验）进一步巩固了这一结论。四、主要应用应用领域核心原理典型场景量子通信利用纠缠态实现安全密钥分发，窃听会破坏纠缠，可被即时发现量子密钥分发（QKD）网络量子计算纠缠态是量子并行计算的基础，可实现多量子比特的相干操作超导量子计算机、光量子计算量子隐形传态借助纠缠态传输未知量子态，而非粒子本身量子信息远程传递量子传感利用纠缠增强测量精度，突破经典噪声极限超高精度磁场 / 重力场测量总结量子纠缠是量子力学的核心现象，其非局域性与不可分性颠覆了经典物理的局域实在论，是量子信息科学与量子技术的基础，目前已从理论走向实用，推动量子通信、计算等领域快速发展。",
+      "metadata": {
+        "knowledgePointId": "693a692afbb20fb0badf4e00",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "核心内容：基础 Hooks：useState管理组件内部状态，useEffect处理副作用（如数据请求、DOM 操作），useContext实现跨组件状态共享（无需 props 层层传递）；进阶 Hooks：useReducer处理复杂状态逻辑（如多状态联动），useMemo/useCallback优化性能（避免不必要的重渲染）；坑点：useEffect的依赖数组设置不当会导致无限循环，useContext的上下文更新会触发所有消费组件重渲染。",
+      "metadata": {
+        "knowledgePointId": "693a6ab07271443ae6bc97b5",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "核心内容：服务注册与发现是微服务架构的核心组件，解决服务间地址依赖问题；Nacos 作为注册中心的工作流程：服务提供者启动时向 Nacos 注册自身地址（IP: 端口），服务消费者从 Nacos 拉取服务列表并动态更新；核心特性：支持服务健康检查（自动剔除不可用服务）、配置中心与注册中心一体化；调用方式：消费者通过服务名而非硬编码地址调用提供者接口（如通过 Feign 客户端）。",
+      "metadata": {
+        "knowledgePointId": "693a6ac3566f12051dec9e76",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "# React Context API状态管理## 基本概念React Context API是React内置的状态管理机制，用于在组件树间共享数据而无需逐层传递props。它提供了一种集中管理状态并在组件间高效传递的方式。## 核心组件- **React.createContext()**: 创建一个Context对象- **Context.Provider**: 提供状态，包裹组件树- **Context.Consumer**: 消费Context中的状态- **useContext() Hook**: 在函数组件中使用Context的便捷方式## 优点1. **简单易用**: 无需额外依赖，React内置功能2. **性能优化**: 只有当Context值变化时，才会触发消费组件的重新渲染3. **灵活性**: 可以创建多个Context，适用于不同类型的状态共享4. **代码简洁**: 减少了props drilling（属性钻取）问题## 缺点1. **难以追踪**: 当Context值变化时，所有消费该Context的组件都会重新渲染2. **过度使用风险**:",
+      "metadata": {
+        "knowledgePointId": "693a6d5ecfef65b5f61f173a",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "当Context值变化时，所有消费该Context的组件都会重新渲染2. **过度使用风险**: 过度使用Context可能导致组件树过于复杂，难以维护3. **有限的功能**: 不支持中间件，不适合管理复杂的异步逻辑## 基本用法示例```javascript// 创建Contextimport React, { createContext, useContext, useState } from 'react';// 创建Contextconst ThemeContext = createContext();// 创建Provider组件export const ThemeProvider = ({ children }) =&gt; {&nbsp;const [theme, setTheme] = useState('light');&nbsp;const toggleTheme = () =&gt; {&nbsp;&nbsp;setTheme(theme === 'light' ? 'dark' : 'light');&nbsp;};&nbsp;return",
+      "metadata": {
+        "knowledgePointId": "693a6d5ecfef65b5f61f173a",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "'light' ? 'dark' : 'light');&nbsp;};&nbsp;return (&nbsp;&nbsp;&lt;ThemeContext.Provider value={{ theme, toggleTheme }}&gt;&nbsp;&nbsp;&nbsp;{children}&nbsp;&nbsp;&lt;/ThemeContext.Provider&gt;&nbsp;);};// 自定义Hook，方便组件使用Contextexport const useTheme = () =&gt; {&nbsp;const context = useContext(ThemeContext);&nbsp;if (!context) {&nbsp;&nbsp;throw new Error('useTheme必须在ThemeProvider内部使用');&nbsp;}&nbsp;return context;};// 使用Context的组件import { useTheme } from './ThemeContext';const ThemeButton = ()",
+      "metadata": {
+        "knowledgePointId": "693a6d5ecfef65b5f61f173a",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "} from './ThemeContext';const ThemeButton = () =&gt; {&nbsp;const { theme, toggleTheme } = useTheme();&nbsp;return (&nbsp;&nbsp;&lt;button&nbsp;&nbsp;&nbsp;&nbsp;onClick={toggleTheme}&nbsp;&nbsp;&nbsp;&nbsp;style={{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;backgroundColor: theme === 'light' ? '#fff' : '#333',&nbsp;&nbsp;&nbsp;&nbsp;color: theme === 'light' ? '#333' : '#fff'&nbsp;&nbsp;&nbsp;}}&nbsp;&nbsp;&gt;&nbsp;&nbsp;&nbsp;切换主题 ({theme})&nbsp;&nbsp;&lt;/button&gt;&nbsp;);};## 适用场景- 简单的全局状态共享（如主题、用户信息）-",
+      "metadata": {
+        "knowledgePointId": "693a6d5ecfef65b5f61f173a",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "适用场景- 简单的全局状态共享（如主题、用户信息）- 小型到中型应用的状态管理- 需要避免props drilling的组件树",
+      "metadata": {
+        "knowledgePointId": "693a6d5ecfef65b5f61f173a",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "# Redux状态管理## 基本概念Redux是一个用于JavaScript应用的可预测状态容器，特别适用于React应用的状态管理。它基于Flux架构模式，通过集中式存储管理应用的所有状态。## 核心概念- **Store**: 保存应用状态的单一数据源- **Action**: 描述状态变化的对象（必须有type属性）- **Reducer**: 纯函数，根据当前状态和Action计算新状态- **Dispatch**: 触发Action的函数- **Selectors**: 从Store中提取状态的函数## 核心原则1. **单一数据源**: 整个应用的状态存储在单个Store中2. **状态是只读的**: 唯一改变状态的方法是触发Action3. **使用纯函数执行状态更新**: Reducers必须是纯函数## 优点1. **可预测的状态变化**: 明确的状态变化流程，便于调试和测试2. **社区支持**: 庞大的社区和丰富的生态系统3. **中间件支持**: 支持Redux Thunk、Redux Saga等中间件处理异步操作4. **时间旅行调试**:",
+      "metadata": {
+        "knowledgePointId": "693a6da413ba4249717ce2b8",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "支持Redux Thunk、Redux Saga等中间件处理异步操作4. **时间旅行调试**: 可以回溯和重现状态变化5. **可扩展性**: 适合大型复杂应用的状态管理## 缺点1. **学习曲线陡峭**: 需要理解Action、Reducer、Store等多个概念2. **样板代码多**: 配置和使用需要编写较多重复代码3. **性能开销**: 维护全局状态树可能带来性能开销4. **依赖复杂**: 需要安装多个依赖包（redux、react-redux等）## 基本用法示例```javascript// 1. 安装依赖// npm install redux react-redux @reduxjs/toolkit// 2. 创建Slice（使用Redux Toolkit简化开发）import { createSlice, configureStore } from '@reduxjs/toolkit';// 创建计数器Sliceconst counterSlice = createSlice({&nbsp;name:",
+      "metadata": {
+        "knowledgePointId": "693a6da413ba4249717ce2b8",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "counterSlice = createSlice({&nbsp;name: 'counter',&nbsp;initialState: {&nbsp;&nbsp;value: 0&nbsp;},&nbsp;reducers: {&nbsp;&nbsp;increment: (state) =&gt; {&nbsp;&nbsp;&nbsp;state.value += 1;&nbsp;&nbsp;},&nbsp;&nbsp;decrement: (state) =&gt; {&nbsp;&nbsp;&nbsp;state.value -= 1;&nbsp;&nbsp;},&nbsp;&nbsp;incrementByAmount: (state, action) =&gt; {&nbsp;&nbsp;&nbsp;state.value += action.payload;&nbsp;&nbsp;}&nbsp;}});// 导出Actionconst { increment, decrement, incrementByAmount } =",
+      "metadata": {
+        "knowledgePointId": "693a6da413ba4249717ce2b8",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "{ increment, decrement, incrementByAmount } = counterSlice.actions;// 3. 配置Storeconst store = configureStore({&nbsp;reducer: {&nbsp;&nbsp;counter: counterSlice.reducer&nbsp;}});// 4. 在React应用中使用import React from 'react';import { Provider, useSelector, useDispatch } from 'react-redux';import store from './store';import { increment, decrement, incrementByAmount } from './counterSlice';function Counter() {&nbsp;const count = useSelector((state) =&gt; state.counter.value);&nbsp;const dispatch =",
+      "metadata": {
+        "knowledgePointId": "693a6da413ba4249717ce2b8",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "=&gt; state.counter.value);&nbsp;const dispatch = useDispatch();&nbsp;return (&nbsp;&nbsp;&lt;div&gt;&nbsp;&nbsp;&nbsp;&lt;div&gt;&nbsp;&nbsp;&nbsp;&nbsp;&lt;button onClick={() =&gt; dispatch(decrement())}&gt;-&lt;/button&gt;&nbsp;&nbsp;&nbsp;&nbsp;&lt;span&gt;{count}&lt;/span&gt;&nbsp;&nbsp;&nbsp;&nbsp;&lt;button onClick={() =&gt; dispatch(increment())}&gt;+&lt;/button&gt;&nbsp;&nbsp;&nbsp;&lt;/div&gt;&nbsp;&nbsp;&nbsp;&lt;button onClick={() =&gt;",
+      "metadata": {
+        "knowledgePointId": "693a6da413ba4249717ce2b8",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "onClick={() =&gt; dispatch(incrementByAmount(5))}&gt;+5&lt;/button&gt;&nbsp;&nbsp;&lt;/div&gt;&nbsp;);}function App() {&nbsp;return (&nbsp;&nbsp;&lt;Provider store={store}&gt;&nbsp;&nbsp;&nbsp;&lt;Counter /&gt;&nbsp;&nbsp;&lt;/Provider&gt;&nbsp;);}```## 适用场景- 大型复杂应用的状态管理- 需要处理复杂异步操作的应用- 需要严格控制状态变化的应用- 需要高级调试功能的应用## 生态系统- **Redux Toolkit**: 官方推荐的Redux工具集，简化Redux开发- **React Redux**: Redux与React的官方绑定- **Redux Thunk**: 处理异步Action- **Redux Saga**: 处理复杂异步流程- **Redux Persist**: 持久化Redux状态",
+      "metadata": {
+        "knowledgePointId": "693a6da413ba4249717ce2b8",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "这是一点物理知识",
+      "metadata": {
+        "knowledgePointId": "693a7abce4e185fbfb56bcd1",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "# 测试Mermaid流程图这是一个包含Mermaid流程图的知识点测试，下面是核心的流程逻辑：```mermaidgraph TD;    A[开始] --&gt; B(处理请求);    B --&gt; C{判断是否合法};    C --&gt;|是| D[执行业务逻辑];    C --&gt;|否| E[返回错误信息];    D --&gt; F[结束];    E --&gt; F;",
+      "metadata": {
+        "knowledgePointId": "693a7ae686e3b0cdbdfe0332",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "正确写法：这是一个块级公式:$$\\int_a^b f(x) dx = F(b) - F(a)$$错误写法（可能渲染异常）：这是一个块级公式: $$\\int_a^b f(x) dx = F(b) - F(a)$$",
+      "metadata": {
+        "knowledgePointId": "693a7b2ebde7121560037314",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "正确写法：这是一个块级公式:$$\\int_a^b f(x) dx = F(b) - F(a)$$",
+      "metadata": {
+        "knowledgePointId": "693a7b2ebde7121560037314",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "// 示例：允许&lt;video&gt;标签，但仍过滤事件属性&lt;ReactMarkdown  components={{    video: ({ children, ...props }) =&gt; &lt;video {...props} controls&gt;{children}&lt;/video&gt;  }}&gt;  {content}&lt;/ReactMarkdown&gt;",
+      "metadata": {
+        "knowledgePointId": "693a7b6169eaa6ca133af6cd",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "# 测试Mermaid流程图这是一个包含Mermaid流程图的知识点测试，下面是核心的流程逻辑：```mermaidgraph TD; A[开始] --&gt; B(处理请求); B --&gt; C{判断是否合法}; C --&gt;|是| D[执行业务逻辑]; C --&gt;|否| E[返回错误信息]; D --&gt; F[结束]; E --&gt; F;",
+      "metadata": {
+        "knowledgePointId": "693a7ae686e3b0cdbdfe0332",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "这是一个流程图:```mermaidgraph TD;    A[开始] --&gt; B(处理);    B --&gt; C{判断};    C --&gt;|是| D[结束];    C --&gt;|否| B;",
+      "metadata": {
+        "knowledgePointId": "693a8d9d94c1f5ba49dd9ea6",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "## 什么是 Vue Composition API？ Vue Composition API 是 Vue 3 中引入的一种新的组件逻辑组织方式，它允许开发者基于逻辑关注点而不是选项类型来组织组件代码。与传统的 Options API 相比，Composition API 提供了更好的代码复用、类型推导和逻辑组织能力。 ## 核心概念 ### setup() 函数 setup() 函数是 Composition API 的入口点，它在组件创建之前执行，此时尚未创建组件实例。 ```javascript import { ref, computed } from 'vue' export default { setup(props, context) { // 组件逻辑 return { // 暴露给模板的数据和方法 } } } ``` ### 响应式 API #### ref() 用于创建一个响应式的引用类型数据： ```javascript import { ref } from 'vue' const count = ref(0) console.log(count.value)",
+      "metadata": {
+        "knowledgePointId": "69312fb2a83bfa62e0a6ac0d",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "const count = ref(0) console.log(count.value) // 0 count.value++ console.log(count.value) // 1 ``` #### reactive() 用于创建一个响应式的对象： ```javascript import { reactive } from 'vue' const state = reactive({ count: 0, message: 'Hello Vue' }) state.count++ // 响应式更新 ``` #### computed() 用于创建计算属性： ```javascript import { ref, computed } from 'vue' const count = ref(0) const doubled = computed(() =&gt; count.value * 2) console.log(doubled.value) // 0 count.value++ console.log(doubled.value) // 2 ``` ###",
+      "metadata": {
+        "knowledgePointId": "69312fb2a83bfa62e0a6ac0d",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "console.log(doubled.value) // 2 ``` ### 生命周期钩子 Composition API 提供了与 Options API 对应的生命周期钩子函数，名称以 `on` 开头： ```javascript import { onMounted, onUpdated, onUnmounted } from 'vue' export default { setup() { onMounted(() =&gt; { console.log('组件已挂载') }) onUpdated(() =&gt; { console.log('组件已更新') }) onUnmounted(() =&gt; { console.log('组件已卸载') }) } } ``` ## 优势 1. **更好的代码复用**：通过组合函数（Composables）可以轻松地复用组件逻辑 2. **更好的类型推导**：TypeScript 支持更加友好 3. **更灵活的逻辑组织**：可以将相关的逻辑代码组织在一起 4. **更小的打包体积**：Tree-shaking 支持更好 ##",
+      "metadata": {
+        "knowledgePointId": "69312fb2a83bfa62e0a6ac0d",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "4. **更小的打包体积**：Tree-shaking 支持更好 ## 组合函数示例 下面是一个使用组合函数管理计数器状态的示例： ```javascript // useCounter.js import { ref, computed } from 'vue' export function useCounter(initialValue = 0) { const count = ref(initialValue) const doubled = computed(() =&gt; count.value * 2) const increment = () =&gt; count.value++ const decrement = () =&gt; count.value-- const reset = () =&gt; count.value = initialValue return { count, doubled, increment, decrement, reset } } ``` 在组件中使用： ```javascript import { useCounter }",
+      "metadata": {
+        "knowledgePointId": "69312fb2a83bfa62e0a6ac0d",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "} ``` 在组件中使用： ```javascript import { useCounter } from './useCounter' export default { setup() { const { count, doubled, increment, decrement } = useCounter(10) return { count, doubled, increment, decrement } } } ``` ## 与 Options API 的对比 | 特性 | Options API | Composition API | |------|-------------|-----------------| | 代码组织 | 按选项类型组织 | 按逻辑关注点组织 | | 代码复用 | Mixins / HOC | 组合函数 | | 类型支持 | 较差 | 优秀 | | Tree-shaking | 不友好 | 友好 | | 学习曲线 | 平缓 | 略陡 | ## 总结 Vue Composition API 为 Vue",
+      "metadata": {
+        "knowledgePointId": "69312fb2a83bfa62e0a6ac0d",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "学习曲线 | 平缓 | 略陡 | ## 总结 Vue Composition API 为 Vue 开发者提供了一种更现代、更灵活的组件逻辑组织方式，特别适合构建大型复杂应用。它不仅提高了代码的可维护性和复用性，还增强了 TypeScript 的支持，是 Vue 3 中的一项重要特性。",
+      "metadata": {
+        "knowledgePointId": "69312fb2a83bfa62e0a6ac0d",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "不知道什么东西测试一下吧",
+      "metadata": {
+        "knowledgePointId": "6947c5f7e073252c8dc67188",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "这是一个流程图:```mermaidgraph TD; A[开始] --&gt; B(处理); B --&gt; C{判断}; C --&gt;|是| D[结束]; C --&gt;|否| B;",
+      "metadata": {
+        "knowledgePointId": "693a8d9d94c1f5ba49dd9ea6",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "graph TD;\n    A[开始] --&gt; B(处理);\n    B --&gt; C{判断};\n    C --&gt; |是| D[结束];\n    C --&gt; |否| B;",
+      "metadata": {
+        "knowledgePointId": "693a8d9d94c1f5ba49dd9ea6",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 5
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "这是一个流程图:&nbsp; &nbsp; &nbsp; &nbsp; ```mermaid&nbsp; &nbsp; &nbsp; &nbsp; graph TD;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; A[开始] --&gt; B(处理);&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; B --&gt; C{判断};&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; C --&gt;|是| D[结束];&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; C --&gt;|否| B;",
+      "metadata": {
+        "knowledgePointId": "6947c81c8724b92e9dbf8168",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "这是一个流程图:&nbsp;&nbsp;&nbsp;&nbsp;```mermaid&nbsp;&nbsp;&nbsp;&nbsp;graph TD;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A[开始] --&gt; B(处理);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;B --&gt; C{判断};&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;C --&gt;|是| D[结束];&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;C --&gt;|否| B;",
+      "metadata": {
+        "knowledgePointId": "6947c81c8724b92e9dbf8168",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "flowchart TD&nbsp;&nbsp;A[开始] --&gt;|是| B[处理]&nbsp;&nbsp;A --&gt;|否| C[结束]",
+      "metadata": {
+        "knowledgePointId": "6947c81c8724b92e9dbf8168",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "graph TD&nbsp;A[开始] --&gt;|是| B[通过]&nbsp;A --&gt;|否| C[失败]&nbsp;B --&gt; D[结束]&nbsp;C --&gt; D",
+      "metadata": {
+        "knowledgePointId": "6947c81c8724b92e9dbf8168",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "graph TD&nbsp;A[开始] --&gt;|是| B[通过]&nbsp;A --&gt;|否| C[失败]&nbsp;B --&gt; D[结束]&nbsp;C --&gt; D",
+      "metadata": {
+        "knowledgePointId": "6947ce4dd0fa00920f0b200b",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "graph TD&nbsp;A[开始] --&gt; B{条件判断}&nbsp;B --&gt;|是| C[执行操作A]&nbsp;B --&gt;|否| D[执行操作B]",
+      "metadata": {
+        "knowledgePointId": "6947ce4dd0fa00920f0b200b",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "111",
+      "metadata": {
+        "knowledgePointId": "6947d5348ff567497e78b005",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "111",
+      "metadata": {
+        "knowledgePointId": "6947d7f355a27fd90f77ef56",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "物理是研究物质、能量、空间和时间及其相互关系的科学.....",
+      "metadata": {
+        "knowledgePointId": "693990c30362f6c708a777c7",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "费曼学习法是诺贝尔物理学奖得主理查德·费曼创立的高效学习方法，核心是“以教促学”——若无法用简单语言解释概念，说明未真正理解，通过“输入→输出→反馈→优化”闭环深化掌握。核心四步实操：1. 聚焦概念：一次锁定一个知识点（如“VLAN间通信原理”），避免分散注意力；2. 模拟教学：假装向8岁小孩讲解，禁用专业术语，用生活类比（如“VLAN像不同科室，需路由器当‘中转站’通信”），短句表达；3. 识别漏洞：标记讲解中卡顿、逻辑断裂的地方，回溯资料补全知识盲区；4. 简化提炼：用更简洁的语言重构，最终能一句话让外行人懂，即完成掌握。实用技巧：用白纸记录概念、解释、漏洞和优化后的表达，也可录音回放检查流畅度。适用于理工科概念、专业技能等复杂知识，能将被动接收转为主动输出，大幅提升知识留存率和应用能力，是高效掌握技术知识的实用工具。",
+      "metadata": {
+        "knowledgePointId": "694ce5f9dc243b040d5d3f09",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "知识图谱构建精简方法明确目标范围：定义核心用途（如知识点关联、业务数据映射），确定实体类型（如术语、设备、步骤）和关系类型（如 “包含”“依赖”“应用于”），避免范围过宽。数据采集：结构化数据（Excel/CSV）直接读取；半结构化数据（Markdown/HTML）解析标签提取；非结构化数据（文档 / PDF）用爬虫 + 实体识别工具采集；自有数据通过 SQL 查询或接口导出。知识抽取：实体抽取用正则匹配或 HanLP 等 NER 工具；关系抽取通过关键词匹配（如 “需要”“依赖”）或 OpenIE 工具；补充实体属性（如设备端口数、支持协议）。知识融合：对齐同义实体（如 “虚拟局域网”→“VLAN”），统一属性格式，消解矛盾数据（以权威资料为准），可用 OpenRefine 等工具辅助。知识存储：轻量场景用 JSON；简单查询用 MySQL（实体 / 关系 / 属性表）；复杂场景或大规模数据用 Neo4j 等图数据库。可视化应用：前端适配用 D3.js、Cytoscape.js 等工具，实现图谱交互展示。核心逻辑：从 “明确范围→采集数据→抽取知识→融合清洗→存储→可视化”",
+      "metadata": {
+        "knowledgePointId": "694ce649668c73cb5e816de7",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "等工具，实现图谱交互展示。核心逻辑：从 “明确范围→采集数据→抽取知识→融合清洗→存储→可视化” 形成闭环，按需选择轻量或进阶工具，确保知识关联精准。",
+      "metadata": {
+        "knowledgePointId": "694ce649668c73cb5e816de7",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "# 深度学习基本原理深度学习是机器学习的分支，核心是模拟人脑神经元连接的**多层神经网络**，通过数据自动学习特征，无需人工手动提取，实现复杂任务（如识别、预测）。核心逻辑：以“数据驱动”替代“规则驱动”——模型通过多层网络结构，从原始数据中逐层提炼抽象特征（如从图像像素→边缘→轮廓→物体）。关键组成：1. 神经网络结构：输入层（接收原始数据，如图像像素、文本向量）、隐藏层（核心，多层堆叠，层数越多“深度”越深）、输出层（输出结果，如分类标签、预测值）；每层由多个“神经元”组成，神经元间通过“权重”连接。2. 核心机制：①前向传播：数据从输入层流入，经隐藏层加权计算（结合激活函数ReLU/Sigmoid解决非线性问题），输出预测结果；②反向传播：通过“损失函数”计算预测值与真实值的误差，反向调整各层权重，最小化误差（核心算法：梯度下降）。3.",
+      "metadata": {
+        "knowledgePointId": "694ce66d7cda2ee4956a0baf",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "训练本质：反复迭代“前向传播算误差→反向传播调权重”，让模型逐渐学会精准映射输入与输出。核心特点：自动特征学习（无需人工设计特征）、适配复杂数据（图像、语音、文本等），但需大量标注数据和计算资源支撑。简单总结：深度学习是“多层神经网络+数据训练+权重迭代优化”的过程，本质是让模型从数据中自主“学会”规律。",
+      "metadata": {
+        "knowledgePointId": "694ce66d7cda2ee4956a0baf",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "111",
+      "metadata": {
+        "knowledgePointId": "694ceba256b574cc29c91ca7",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "pageContent": "111",
+      "metadata": {
+        "knowledgePointId": "694cf25c6ebd6ec24227af71",
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        }
+      }
+    }
+  ],
+  "timestamp": "2025-12-25T08:14:21.754Z"
+}
